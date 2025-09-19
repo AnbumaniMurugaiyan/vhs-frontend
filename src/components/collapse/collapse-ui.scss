@@ -1,0 +1,60 @@
+@use '../../assets/styles/variable.scss' as *;
+@use '../../assets/styles/utilities.scss' as *;
+
+.collapse-ui {
+  background-color: $white;
+  border-radius: 8px;
+  height: 40px;
+  .bg-white {
+    background-color: $white;
+    color: $gray_3;
+    border-radius: 8px;
+  }
+
+  .bg-primary {
+    background-color: $blue_3 !important;
+    color: $white;
+    border-radius: 8px 8px 0px 0px;
+  }
+
+  .btn {
+    border: unset;
+    height: 56px;
+    padding: 0px 26px;
+    @media (min-width: 360px) and (max-width: 576px) {
+      padding: 0 10px !important;
+    }
+    p {
+      font-size: $title_font_size;
+    }
+
+    .btn-icon {
+      width: 20px;
+      height: 20px;
+
+      border-radius: 7px;
+    }
+    .bg__btn-ic--white {
+      background-color: white;
+    }
+    .bg__btn-ic--blue {
+      background-color: $blue_10;
+    }
+    .ic-btn {
+      width: 20px;
+      height: 20px;
+      transition: all 0.2s ease-in;
+    }
+
+    &:hover,
+    &:active,
+    &:focus {
+      outline: unset;
+      box-shadow: unset;
+    }
+  }
+}
+
+.rotateZ180 {
+  transform: rotateZ(180deg);
+}

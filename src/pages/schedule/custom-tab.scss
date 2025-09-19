@@ -1,0 +1,17 @@
+/* Tailwind CSS Classes for Tab Customization */
+.custom-tabs .ant-tabs-nav {
+  @apply border-gray-200;
+  padding: 0px 15px;
+}
+
+.custom-tabs .ant-tabs-tab {
+  @apply text-[12px] font-medium text-gray-500 px-4 transition-colors duration-300 ease-in-out;
+}
+
+.ant-modal .ant-modal-header {
+  margin-bottom: 0px;
+}
+.ant-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #5f9df4;
+  text-shadow: 0 0 0.25px currentcolor;
+}

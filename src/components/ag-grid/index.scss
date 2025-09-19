@@ -1,0 +1,16 @@
+.ag-cell-value {
+  word-break: break-word !important;
+}
+@media (max-width: 768px) {
+  .ag-theme-alpine {
+    font-size: 12px; /* Reduce font size for mobile */
+  }
+
+  .ag-cell {
+    padding: 4px; /* Reduce cell padding */
+  }
+
+  .ag-header-cell-label {
+    font-size: 8px; /* Adjust header label font */
+  }
+}

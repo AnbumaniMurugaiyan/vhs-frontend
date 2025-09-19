@@ -1,0 +1,29 @@
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee-ltr {
+  animation: marquee-ltr 50s linear infinite;
+}
+
+.animate-marquee-rtl {
+  animation: marquee-rtl 50s linear infinite;
+}
+
+.paused {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,117 @@
+@use './variable.scss' as *;
+
+@mixin fontTextInput {
+  color: var(--grey-2, #34303e);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 24px */
+}
+
+@mixin fontTextInputMedium {
+  color: var(--grey-2, #34303e);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px; /* 157.143% */
+  letter-spacing: 0.4px;
+}
+
+@mixin placeHolder {
+  color: var(--grey-5, #8e8c94);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 22px; /* 157.143% */
+  letter-spacing: 0.4px;
+}
+
+@mixin purePlaceHolder {
+  color: var(--grey-5, #8e8c94);
+  font-feature-settings:
+    'clig' off,
+    'liga' off;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400 !important;
+  line-height: 150%;
+  letter-spacing: 0.5px;
+}
+
+@mixin reset-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin reset-button {
+  border: none;
+  user-select: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  display: block;
+  text-align: left;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+@mixin common-box-shadow {
+  box-shadow: 0px 0px 26px -5px rgba(0, 0, 0, 0.3);
+}
+@mixin box-shadow-popup {
+  box-shadow: 0px 0px 26px -5px rgba(0, 0, 0, 0.3);
+}
+
+@mixin line-clamp($line-clamp) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: $line-clamp;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  white-space: normal;
+}
+
+@mixin custom-scroll {
+  overflow-y: auto;
+  &::-webkit-scrollbar {
+    width: 5px;
+    height: 7px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: $gray_11;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $blue_3;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb:active {
+    background: $blue_2;
+  }
+}
+
+@mixin font-size-responsive {
+  @media (min-width: 360px) and (max-width: 576px) {
+    font-size: 13.125px !important;
+  }
+}
+
+@mixin title-bold-mobile {
+  @media (min-width: 360px) and (max-width: 576px) {
+    font-size: 13.5px !important;
+  }
+}

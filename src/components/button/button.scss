@@ -1,0 +1,498 @@
+@use '@/assets/styles/variable.scss';
+
+$draft_color: #8e8c94;
+$submit_color: #3b9ff3;
+$review_color: #ffce22;
+$approve_color: #28957a;
+$cancel_color: #e9453a;
+$reassign_color: #ed8638;
+
+.button {
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease-in-out;
+  border-radius: $button-radius;
+  font-weight: 500;
+  height: 30px;
+  width: max-content;
+
+  &:hover,
+  &:active {
+    outline: 0;
+  }
+
+  &.iconLarge {
+    height: 56px;
+    width: 56px;
+  }
+
+  &.iconMedium {
+    height: 48px;
+    width: 48px;
+  }
+
+  &.iconSmall {
+    height: 36px;
+    width: 36px;
+  }
+
+  &.iconSmallAction {
+    height: 20px !important;
+    width: 20px !important;
+    img {
+      height: 14px;
+      width: 14px;
+    }
+  }
+
+  &.iconSmall2Action {
+    height: 20px;
+    width: 20px;
+    img {
+      height: 16px;
+      width: 16px;
+    }
+  }
+
+  &.large {
+    height: 56px;
+    font-size: px-to-rem(18);
+    padding: px-to-rem(14) px-to-rem(18);
+    line-height: 27px;
+  }
+
+  &.medium {
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    line-height: 24px;
+    @media (min-width: 360px) and (max-width: 576px) {
+      font-size: px-to-rem(15);
+      padding: 10px;
+    }
+  }
+
+  &.small {
+    height: 28px !important;
+    font-size: px-to-rem(14);
+    padding: px-to-rem(14) px-to-rem(18);
+    line-height: 21px;
+  }
+
+  &.x-small {
+    height: 30px;
+    font-size: px-to-rem(13);
+    padding: 5px 8px;
+    line-height: 21px;
+  }
+
+  &.primary1 {
+    background: $blue_3;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $blue_main;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.primary {
+    background: $blue_3;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $blue_main;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+    &.modalSaveButton {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.cancel {
+    background: $gray_11;
+    color: $gray_3;
+    border: unset;
+
+    &:hover,
+    &:active {
+      background: $gray_12;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.cancel-outline {
+    background: $white;
+    color: $gray_3;
+    border: 1px solid $gray_10;
+
+    &:hover,
+    &:active {
+      background: darken($white, 10%);
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.blueChart {
+    background: $blue_12;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $blue_12;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.primary-light {
+    background: $blue_9_2;
+    color: $blue_2;
+
+    &:hover,
+    &:active {
+      background: $blue_8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.orange {
+    background: $orange_3;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $orange_5;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.blue {
+    background: $blue_2;
+    color: $white;
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.yellow {
+    background: $yellow_13;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $yellow_5;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.green {
+    background: $green_1;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $green_3;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.dangerous {
+    background: $red_3;
+    color: $white;
+
+    &:hover,
+    &:active {
+      background: $red_main;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.select {
+    color: $gray_3;
+    background: $white;
+    border: solid 1.5px $gray_10;
+
+    &:hover {
+      background: darken($white, 10%);
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.gray {
+    background-color: #dbdbdb;
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  /* Outline */
+  &.outline {
+    color: $blue_3;
+    background: $white;
+    border: solid 1.5px $blue_3;
+
+    &:hover {
+      background: $blue_3;
+      color: $white;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.outlineBlock {
+    color: $blue_3;
+    background: $white;
+    border: solid 1.5px $blue_3;
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.outline-dangerous {
+    color: $red_3;
+    background: $white;
+    border: solid 1.5px $red_3;
+
+    &:hover {
+      background: $red_3;
+      color: $white;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.underline-dangerous {
+    color: $red_3;
+    background: $white;
+    text-decoration: underline;
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.outline-gray {
+    color: $gray_4;
+    background: $white;
+    border: solid 1.5px $gray_9;
+
+    &:hover {
+      background: darken($white, 10%);
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.btnGhost {
+    all: unset;
+    cursor: pointer;
+    background: $white;
+    border-radius: $button-radius;
+    padding: 1.5px;
+
+    &:hover {
+      background: darken($white, 5%);
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.btnSubmit {
+    cursor: pointer;
+    background: $submit_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.btnReview {
+    cursor: pointer;
+    background: $review_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.btnApprove {
+    cursor: pointer;
+    background: $approve_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.btnDraft {
+    cursor: pointer;
+    background: $draft_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+
+  &.btnCancel {
+    cursor: pointer;
+    background: $cancel_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+  &.btnReassign {
+    cursor: pointer;
+    background: $reassign_color;
+    border-radius: $button-radius;
+    color: $white;
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.disabled {
+      background: $bg-disabled-button !important;
+      cursor: not-allowed;
+      color: $black !important;
+      border: none !important;
+    }
+  }
+}

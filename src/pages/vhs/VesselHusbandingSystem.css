@@ -1,0 +1,1080 @@
+/* Vessel Husbanding System - Responsive CSS */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.vessel-husb-system {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  background: #f0f0f0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Header */
+.header {
+  background: #0B3B85;
+  color: white;
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 3000;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.user-info {
+  font-size: 10px;
+  position: relative;
+  top: -2px;
+}
+
+.system-title {
+  font-size: 16px;
+  font-weight: bold;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Header Icon Tiles */
+.icon-tile {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.icon-blue { background: #1677ff; }
+.icon-teal { background: #12b4b6; }
+.icon-navy { background: #0b3a7e; }
+.icon-orange { background: #ff6d3f; }
+
+.search-box {
+  padding: 2px 6px;
+  border: 2px solid #ccc;
+  background: #f8f8ff;
+  color: #111827;
+  border-radius: 4px;
+  width: 150px;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  padding: 2px 8px;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  z-index: 3500;
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+.nav-item {
+  color: white;
+  text-decoration: none;
+  padding: 1px 6px;
+  white-space: nowrap;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  font-size: 12px;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Ant Design Dropdown overrides for consistent styling */
+.ant-tooltip {
+  z-index: 5000 !important; /* ensure tooltips render above sticky header */
+}
+.ant-tooltip .ant-tooltip-inner {
+  background: #ffffff !important;
+  color: #0B3B85 !important;
+}
+/* Arrow color for different AntD versions */
+.ant-tooltip .ant-tooltip-arrow::before,
+.ant-tooltip .ant-tooltip-arrow-content {
+  background: #ffffff !important;
+}
+.nav-menu .ant-dropdown-trigger {
+  color: white !important;
+  text-decoration: none;
+  padding: 2px 6px;
+  white-space: nowrap;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  font-size: 12px;
+}
+
+.nav-menu .ant-dropdown-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-menu .ant-dropdown-menu {
+  background: #ffffff !important;
+  border-radius: 4px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15) !important;
+  min-width: 240px !important; /* slightly narrower */
+  padding: 4px 0 !important; /* tighter vertical padding */
+}
+
+.nav-menu .ant-dropdown-menu-item,
+.nav-menu .ant-dropdown-menu-submenu-title {
+  padding: 6px 10px !important; /* reduced padding */
+  color: #0B3B85 !important; /* header color for text */
+  background: #ffffff !important; /* white background */
+  font-size: 12px !important; /* smaller font */
+  line-height: 1.2 !important;
+}
+
+.nav-menu .ant-dropdown-menu-item:hover,
+.nav-menu .ant-dropdown-menu-submenu-title:hover {
+  background: #ffffff !important; /* keep white */
+  color: #0B3B85 !important; /* keep header color */
+}
+
+.nav-menu .ant-dropdown-menu-item-group-title {
+  font-weight: bold !important;
+  padding: 6px 10px 4px 10px !important;
+  color: #374151 !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+}
+
+
+/* Breadcrumb */
+.breadcrumb {
+  background: #e8e8e8;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.breadcrumb-item {
+  background: #0d5cb6;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb-primary {
+  background: #0d5cb6;
+}
+
+.breadcrumb-item-with-actions {
+  position: relative;
+}
+
+.breadcrumb-actions {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Main Content Layout */
+.main-content {
+  margin-right: 0;
+  padding-bottom: 10px;
+  background: #F1F1F1; /* light grey panel background to match other screens */
+  flex: 1;
+  overflow-x: hidden;
+}
+
+/* Toolbar */
+.toolbar {
+  background: #f8f8f8;
+  padding: 6px 8px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.toolbar-btn {
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  border-radius: 2px;
+  min-width: 30px;
+}
+
+.toolbar-btn:hover {
+  background: #e6f4ff;
+}
+
+.status-indicators {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #b3d1df;
+  color: #0b3a4a;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.link-btn:hover {
+  background: #a4c4d3;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-color {
+  width: 20px;
+  height: 12px;
+}
+
+.active { background: yellow; }
+.cancelled { background: red; }
+
+/* Main Form */
+.main-form {
+  background: #F1F1F1; /* light grey instead of pure white */
+  padding: 10px;
+}
+
+/* Ensure the initial white block under the toolbar fills viewport when content is short */
+.main-form:after {
+  content: "";
+  display: block;
+  height: 1px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.form-group label {
+  font-weight: normal;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.form-group input, .form-group select {
+  padding: 4px 8px;
+  border: 1px solid #ccc;
+  border-radius: 2px;
+  background: #ffffff;
+  font-size: 12px;
+  height: 26px;
+}
+
+/* Reduce font size inside native date inputs (dd/mm/yyyy) */
+input[type="date"] {
+  font-size: 10px;
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field {
+  font-size: 10px;
+}
+
+/* Match AntD Select to input look */
+.form-group .ant-select-selector {
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-color: #ccc !important;
+  border-radius: 2px !important;
+  background: #ffffff !important;
+}
+.form-group .ant-select-single .ant-select-selector .ant-select-selection-item {
+  line-height: 24px !important;
+  font-size: 12px;
+}
+.form-group .ant-select-single .ant-select-selector .ant-select-selection-placeholder {
+  line-height: 24px !important;
+  font-size: 12px;
+}
+
+/* Global: remove rounded corners from all AntD DatePicker fields */
+.ant-picker {
+  border-radius: 0 !important;
+}
+.form-group .ant-picker {
+  border-color: #ccc !important;
+  background: #ffffff !important;
+  height: 26px !important;
+}
+
+/* Remove rounded corners from AntD InputNumber fields (e.g., Max.No. of Persons) */
+.form-group .ant-input-number {
+  border-radius: 0 !important;
+}
+.form-group .ant-input-number-input,
+.form-group .ant-input-number input {
+  border-radius: 0 !important;
+}
+
+.lookup-btn {
+  background: #0B3B85;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Tab Navigation */
+.tab-nav {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  overflow-x: auto;
+  position: relative;
+  z-index: 1;
+  padding: 2px 10px;
+}
+
+/* Module tabs header (right of Service Registration) */
+.module-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding:2px 10px;
+  background: #f5f6fa;
+  border-bottom: 1px solid #e5e7eb;
+}
+.module-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e5e7eb; /* inactive grey */
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.module-tab.active { background: #0B3B85; border-color: #0B3B85; color: #ffffff; }
+.module-tab .tab-actions { display: inline-flex; gap: 4px; }
+.module-tab .tab-action { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; color: inherit; }
+.module-tab.pinned .tab-action.pin { background: transparent; color: inherit; }
+
+.vhs-dashboard { padding: 8px; }
+.dashboard-grid { display: flex; flex-direction: column; gap: 10px; }
+.grid-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid-cell { background: #fff; border: 1px solid #e5e7eb; }
+
+.chart-card { display: flex; flex-direction: column; height: 100%; }
+.chart-card-header { padding: 6px 8px; font-weight: 600; color: #0B3B85; border-bottom: 1px solid #e5e7eb; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; }
+.chart-card-header .ant-btn { padding: 0 4px; height: 22px; }
+.chart-actions .ant-btn { color: #0B3B85; }
+.chart-card-body { padding: 10px; height: 100%; display: flex; flex-direction: column; }
+
+.bar-chart { display: grid; grid-template-columns: 70px 1fr; gap: 8px; height: 100%; }
+.y-axis { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding-right: 6px; }
+.y-tick { position: relative; display: flex; align-items: center; gap: 6px; height: 20%; }
+.y-label { font-size: 10px; color: #6b7280; width: 44px; text-align: right; }
+.y-grid { flex: 1; height: 1px; background: #e5e7eb; }
+.y-title { position: absolute; left: 0; bottom: -12px; font-size: 10px; color: #6b7280; width: 100%; text-align: center; transform: rotate(-90deg); transform-origin: left bottom; }
+
+/* Legacy bar CSS kept intentionally minimal for future fallback */
+
+.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #374151; }
+.legend-swatch { width: 14px; height: 10px; border-radius: 2px; border: 1px solid #cbd5e1; }
+
+@media (max-width: 1024px) {
+  .grid-row { grid-template-columns: 1fr; }
+}
+
+.tab {
+  padding: 4px 12px;
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-bottom: none;
+  cursor: pointer;
+  margin-right: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab.active {
+  background: #ffffff;
+  border-bottom:5px solid #9ca3af;
+}
+
+.tab.disabled {
+  color: #999;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Sign On Form */
+.sign-on-form {
+  background: #F1F1F1; /* light grey instead of pure white */
+  padding: 0px 10px;
+  border: 1px solid #ddd;
+  border-top: none;
+  /* min-height: calc(100vh - 220px); */
+  /* overflow-x: hidden; */
+}
+
+/* Small top spacing for AntD grid columns in Sign On section */
+.signon-row > .ant-col {
+  margin-top: 4px;
+}
+
+/* Main form rows: apply the same top spacing to all columns */
+.mainform-row > .ant-col {
+  margin-top: 4px;
+}
+.vessel-details-row > .ant-col,
+.medical-visits-row > .ant-col,
+.others-row > .ant-col,
+.sign-off-row > .ant-col,
+.visitors-row > .ant-col {
+  margin-top: 4px;
+}
+
+.sign-off-row > .ant-col {
+  margin-top: 4px;
+}
+
+.visitors-row > .ant-col {
+  margin-top: 4px;
+}
+
+.medical-visits-row > .ant-col {
+  margin-top: 4px;
+}
+
+.others-row > .ant-col {
+  margin-top: 4px;
+}
+
+.vessel-details-row > .ant-col {
+  margin-top: 4px;
+}
+
+.personal-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Inline two fields within a single info-group column */
+.info-group.flex {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.info-group.flex label {
+  margin: 0 4px 0 0;
+  white-space: nowrap;
+}
+
+.info-group label {
+  font-weight: normal;
+  font-size: 11px;
+}
+
+.info-group input {
+  padding: 4px;
+  border: 1px solid #ccc;
+  background: #ffffff;
+}
+
+/* Reduce field heights within Sign On/Off and similar info groups */
+.info-group input,
+.info-group select {
+  height: 26px;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.info-group .ant-picker {
+  height: 26px !important;
+  border-color: #ccc !important;
+  background: #ffffff !important;
+}
+.info-group .ant-picker-input > input {
+  height: 24px !important;
+  font-size: 12px !important;
+}
+
+.info-group .ant-select-selector {
+  height: 26px !important;
+  padding: 0 8px !important;
+  border-color: #ccc !important;
+  border-radius: 2px !important;
+  background: #ffffff !important;
+}
+.info-group .ant-select-single .ant-select-selector .ant-select-selection-item,
+.info-group .ant-select-single .ant-select-selector .ant-select-selection-placeholder {
+  line-height: 24px !important;
+  font-size: 12px !important;
+}
+
+.info-group .ant-input-number,
+.info-group .ant-input-number-input,
+.info-group .ant-input-number input {
+  height: 26px !important;
+}
+
+.gender-required {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.required-section {
+  background: #4a4a8c;
+  color: white;
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.requirements-list {
+  background: #f8f8ff;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Inline required box next to email */
+.email-required-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.inline-required {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background: white;
+}
+
+.requirement-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Visitors required grid */
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .requirements-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Flight Information */
+.flight-info {
+  margin: 20px 0;
+  overflow-x: hidden;
+}
+
+/* New responsive flight-info grid using AntD cols */
+.flight-row-grid > .ant-col { margin-top: 4px; }
+
+.flight-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  min-width: 80px;
+}
+
+.add-btn { background: #48bb78; color: white; }
+.remove-btn { background: #f56565; color: white; }
+.clear-btn { background: #718096; color: white; }
+
+/* Data Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 10px;
+  table-layout: fixed;
+  display: table;
+}
+
+.data-table thead,
+.data-table tr {
+  width: 100%;
+}
+
+.data-table th {
+  background: #4a4a8c;
+  color: white;
+  padding: 8px 4px;
+  text-align: left;
+  border-right: 1px solid #666;
+  white-space: nowrap;
+}
+
+.data-table th:last-child {
+  border-right: none;
+}
+
+/* Visa Process specific legend */
+.visa-legend {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 10px 6px 0 6px;
+}
+.visa-legend .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+.visa-legend .legend-color { width: 26px; height: 12px; border: 1px solid #ddd; display: inline-block; }
+.visa-legend .legend-color.applied { background: #fff66b; }
+.visa-legend .legend-color.issued { background: #6bf7a0; }
+.visa-legend .legend-color.cancelled { background: #f7a0b3; }
+
+/* Visa footer bar */
+.footer-bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  padding: 6px 12px;
+  color: #444;
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Fix: ensure modal footer buttons don't overlap on small widths */
+.ant-modal .ant-modal-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+.ant-modal .ant-modal-footer .ant-btn {
+  min-width: 80px;
+}
+
+/* Unify primary buttons to header color within VHS module */
+.vessel-husb-system .ant-btn-primary {
+  background-color: #0B3B85 !important; /* match header */
+  border-color: #0B3B85 !important;
+}
+.vessel-husb-system .ant-btn-primary:hover,
+.vessel-husb-system .ant-btn-primary:focus {
+  background-color: #0a3279 !important;
+  border-color: #0a3279 !important;
+}
+.vessel-husb-system .ant-btn-primary:active {
+  background-color: #07285f !important;
+  border-color: #07285f !important;
+}
+
+/* Status Report helpers */
+.group-drop {
+  background: #f3f4f6; /* light grey */
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #6b7280;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+/* Vessel Details / Print Out */
+.vessel-details-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+
+/* Four equal-width columns inside Vessel Details form */
+.vessel-details-form .personal-info {
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.print-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.format-toggle {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.print-btn {
+  background: #0B3B85;
+  color: white;
+  border: none;
+  padding: 4px;
+  width: 60%;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .vessel-details-layout {
+    grid-template-columns: 1fr;
+  }
+  .vessel-details-form .personal-info {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+  .format-toggle {
+    justify-content: flex-start;
+  }
+}
+
+/* Right Panel */
+.right-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: white;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.panel-tabs {
+  display: flex;
+  background: #f0f0f0;
+}
+
+.panel-tab {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 1px solid #ddd;
+  font-size: 11px;
+}
+
+.panel-tab.active {
+  background: #7c3aed;
+  color: white;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Red star for required fields */
+.info-group label.required::after,
+.requirement-item label.required::after {
+  content: " *";
+  color: #e02424;
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .right-panel {
+    width: 200px;
+  }
+
+  .main-content {
+    margin-right: 0;
+  }
+
+  .personal-info {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .flight-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    min-width: auto;
+  }
+
+  .flight-row div:first-child,
+  .flight-row input:first-child {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .header-left, .header-right {
+    justify-content: center;
+  }
+
+  .system-title {
+    font-size: 12px;
+    position: static;
+    transform: none;
+    left: auto;
+  }
+
+  .nav-menu {
+    padding: 4px 8px;
+    gap: 10px;
+  }
+
+  .nav-item {
+    padding: 2px 4px;
+    font-size: 11px;
+  }
+
+  .main-content {
+    margin-right: 0;
+  }
+
+  .right-panel {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid #ddd;
+    margin-top: 20px;
+  }
+
+  .toolbar {
+    padding: 4px 8px;
+    gap: 2px;
+  }
+
+  .toolbar-btn {
+    padding: 2px 4px;
+    min-width: 25px;
+    font-size: 10px;
+  }
+
+  .status-indicators {
+    margin-left: 0;
+    margin-top: 8px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .main-form {
+    padding: 10px;
+  }
+
+  /* Ant Design responsive grid will handle form layout */
+  .form-group {
+    margin-bottom: 8px;
+  }
+
+  .form-group label {
+    font-size: 10px;
+  }
+
+  .form-group input {
+    font-size: 12px;
+  }
+
+  .tab-nav {
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  .personal-info {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .flight-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .flight-row input {
+    width: 100%;
+  }
+
+  .data-table {
+    font-size: 9px;
+  }
+
+  .data-table th {
+    padding: 4px 2px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .header {
+    padding: 4px;
+  }
+
+  .system-title {
+    font-size: 14px;
+    position: static;
+    transform: none;
+    left: auto;
+  }
+
+  .search-box {
+    width: 120px;
+  }
+
+  .nav-menu {
+    padding: 4px;
+    gap: 5px;
+  }
+
+  .nav-item {
+    font-size: 10px;
+    padding: 2px;
+  }
+
+  .breadcrumb {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .main-form {
+    padding: 8px;
+  }
+
+  .sign-on-form {
+    padding: 10px;
+  }
+
+  /* Ant Design will handle responsive grid columns */
+  .tab {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .action-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+    min-width: 60px;
+  }
+
+  .lookup-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .right-panel,
+  .toolbar,
+  .tab-nav {
+    display: none;
+  }
+
+  .main-content {
+    margin-right: 0;
+  }
+
+  .header,
+  .nav-menu,
+  .breadcrumb {
+    position: static;
+  }
+
+  .data-table {
+    font-size: 8px;
+  }
+}

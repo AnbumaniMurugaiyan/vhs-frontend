@@ -1,0 +1,198 @@
+@use './assets/styles/tailwind.scss';
+@use './assets/styles/reset.scss';
+@use './assets/styles/table.scss';
+@use './assets/styles/functions.scss';
+@use './assets/styles/utilities.scss';
+@use './assets/styles/variable.scss';
+@use './assets/styles/loading.scss';
+@use './assets/styles/logo.scss';
+@use './assets/styles/sign-up.scss';
+@use './components//collapse//collapse-ui.scss';
+@use './assets/styles/overrides/aggrid.scss';
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import 'react-toastify/dist/ReactToastify.css';
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-alpine.css';
+
+* {
+  box-sizing: border-box;
+  font-family: Roboto, sans-serif;
+}
+
+html,
+body {
+  line-height: initial;
+  font-weight: normal;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: #3a3a3c;
+  min-width: 375px;
+  scroll-behavior: smooth;
+  user-select: none; /* Disables text selection */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.astra_menu {
+  height: calc(100vh - 136px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  &:has(.ant-menu-inline-collapsed) {
+    height: calc(100vh - 116px);
+    padding: 0px !important;
+    & div.ant-menu-submenu-title {
+      padding: 0px 20px !important;
+      width: unset;
+    }
+  }
+}
+
+.ant-menu {
+  .ant-menu-submenu-title,
+  .ant-menu-item {
+    @apply border-t rounded-none;
+    &:hover {
+      @apply bg-white;
+    }
+  }
+  .ant-menu-item.ant-menu-item-selected {
+    @apply bg-white;
+  }
+  .ant-menu-submenu {
+    .ant-menu-sub {
+      background: white !important;
+    }
+    .ant-menu-item {
+      @apply border-none rounded-[8px];
+    }
+    .ant-menu-item.ant-menu-item-selected {
+      @apply bg-primary-9;
+    }
+  }
+  &.ant-menu-root
+    > li.ant-menu-submenu.ant-menu-submenu-inline.ant-menu-submenu-selected
+    > ul.ant-menu.ant-menu-sub.ant-menu-inline
+    > li.ant-menu-submenu.ant-menu-submenu-inline.ant-menu-submenu-selected
+    > div {
+    @apply text-primary-9 bg-primary-3 rounded-[8px];
+  }
+  &.ant-menu-root
+    > li.ant-menu-submenu.ant-menu-submenu-inline
+    > ul.ant-menu.ant-menu-sub.ant-menu-inline
+    > li.ant-menu-submenu.ant-menu-submenu-inline
+    > ul
+    > li.ant-menu-item,
+  &.ant-menu-root
+    > li.ant-menu-submenu.ant-menu-submenu-inline
+    > ul
+    > li.ant-menu-item {
+    height: 34px;
+    line-height: 34px;
+    font-size: 13px;
+    & .ant-menu-title-content {
+      font-weight: 400;
+    }
+  }
+  .ant-menu.ant-menu-sub.ant-menu-inline {
+    @apply border-t;
+  }
+  &.ant-menu-root > li > div.ant-menu-submenu-title {
+    padding-left: 14px;
+    padding-right: 18px;
+    margin-inline: 4px;
+    margin-block: 0px;
+    & > i {
+      inset-inline-end: 2px;
+    }
+  }
+}
+.ant-menu-vertical > .ant-menu-submenu > .ant-menu-submenu-title {
+  line-height: 50px !important;
+}
+.ant-menu-inline-collapsed > .ant-menu-submenu > .ant-menu-submenu-title {
+  padding-inline: calc(50% - 10px - 4px) !important;
+}
+.ant-btn.ant-btn-icon-only {
+  font-size: 0px !important;
+}
+
+.anticon {
+  vertical-align: 0 !important;
+}
+.ant-menu-item:not(.ant-menu-item-selected) {
+  & .ant-menu-title-content,
+  & {
+    color: #615e69;
+  }
+}
+.ant-menu-title-content {
+  font-weight: 400;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.resize {
+  inset: 10px !important;
+}
+
+.prl-select .ant-select .ant-select-selector .ant-select-selection-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(187 186 191 / var(--tw-text-opacity, 1));
+  font-size: 10px;
+}
+
+/* Make selected value in the control smaller */
+.prl-select .ant-select .ant-select-selector .ant-select-selection-item {
+  font-size: 10px;
+}
+
+/* Make the inline search input smaller */
+.prl-select .ant-select .ant-select-selector .ant-select-selection-search-input {
+  font-size: 10px;
+}
+
+/* Make dropdown menu items smaller globally */
+.ant-select-dropdown .ant-select-item,
+.ant-select-dropdown .ant-select-item-option-content {
+  font-size: 10px;
+}
+
+/* DatePicker input text smaller */
+.ant-picker .ant-picker-input > input {
+  font-size: 12px;
+  height: 25px;
+}
+
+/* DatePicker dropdown panel fonts smaller */
+.ant-picker-dropdown .ant-picker-cell-inner,
+.ant-picker-dropdown .ant-picker-header-view button,
+.ant-picker-dropdown .ant-picker-content th {
+  font-size: 12px;
+}
+
+
+.ant-select-single .ant-select-selector{
+  border-radius: 0px;
+}

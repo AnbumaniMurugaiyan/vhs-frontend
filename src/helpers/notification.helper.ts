@@ -1,0 +1,164 @@
+import { toast, ToastOptions } from 'react-toastify';
+
+const optionsError: ToastOptions = {
+  type: 'error',
+  closeButton: null,
+  autoClose: 3000,
+  className: 'custom-toast',
+};
+
+const optionsSuccess: ToastOptions = {
+  type: 'success',
+  closeButton: null,
+  autoClose: 3000,
+  className: 'custom-toast--success',
+};
+
+const optionsInfo: ToastOptions = {
+  type: 'default',
+  closeButton: null,
+  autoClose: 3000,
+  className: 'custom-toast',
+};
+export const COMMON_ERROR = 'Please wait...';
+
+export function toastErrorFunc(error, duration?: number) {
+  const options = duration
+    ? { ...optionsError, autoClose: duration }
+    : optionsError;
+  if (typeof error === 'string') {
+    return toast(error, options);
+  }
+  if (error.response) {
+    if (error.response.status !== 401) {
+      return toast(error.response.data?.message || error?.message, options);
+    }
+  } else if (error.request) {
+    return toast('Network error', options);
+  }
+
+  return toast(error.message, options);
+}
+
+export function toastSuccessFunc(success, duration?: number) {
+  const options = duration
+    ? { ...optionsSuccess, autoClose: duration }
+    : optionsSuccess;
+  if (typeof success === 'string') {
+    return toast(success, options);
+  }
+  if (success.response) {
+    return toast(success.response.data?.message || success?.message, options);
+  }
+  if (success.request) {
+    return toast('Network error', options);
+  }
+  return toast(success.message, options);
+}
+
+export function toastInfoFunc(success, duration?: number) {
+  const options = duration
+    ? { ...optionsInfo, autoClose: duration }
+    : optionsInfo;
+  if (typeof success === 'string') {
+    return toast(success, options);
+  }
+  if (success.response) {
+    return toast(success.response.data?.message || success?.message, options);
+  }
+  if (success.request) {
+    return toast('Network error', options);
+  }
+  return toast(success.message, options);
+}
+
+class ToastInstance {
+  toast = null;
+
+  toastSuccess = (message = 'SUCCESS', duration: number = 3000) => {
+    if (!toast.isActive(this.toast)) {
+      this.toast = toastSuccessFunc(message, duration);
+    } else {
+      toast.update(this.toast, {
+        render: message,
+        closeButton: null,
+        autoClose: duration,
+      });
+    }
+  };
+
+  populateMessage = (message) => {
+    try {
+      if (typeof message === 'string') {
+        return message;
+      }
+      if (typeof message?.message === 'string') {
+        return message?.message;
+      }
+      if (message?.[0]?.message?.[0]) {
+        return message?.[0]?.message?.[0];
+      }
+      if (message?.errorList?.length) {
+        return message?.errorList?.[0]?.message;
+      }
+      if (message?.message?.length) {
+        return message?.message?.[0]?.message?.[0] || COMMON_ERROR;
+      }
+
+      if (message?.[0]?.children?.[0]?.constraints?.arrayMinSize) {
+        return message?.[0]?.children?.[0]?.constraints?.arrayMinSize;
+      }
+      return COMMON_ERROR;
+    } catch {
+      return COMMON_ERROR;
+    }
+  };
+  toastError = (message = COMMON_ERROR, duration: number = 3000) => {
+    const mes = this.populateMessage(message) || COMMON_ERROR;
+    if (!toast.isActive(this.toast)) {
+      this.toast = toastErrorFunc(mes, duration);
+    } else {
+      toast.update(this.toast, {
+        render: mes,
+        closeButton: null,
+        autoClose: duration,
+      });
+    }
+  };
+
+  toastInfo = (message = 'info', duration: number = 3000) => {
+    if (!toast.isActive(this.toast)) {
+      this.toast = toastInfoFunc(message, duration);
+    } else {
+      toast.update(this.toast, {
+        render: message,
+        closeButton: null,
+        autoClose: duration,
+      });
+    }
+  };
+}
+
+const toastSuccessInstance = new ToastInstance();
+const toastErrorInstance = new ToastInstance();
+const toastInfoInstance = new ToastInstance();
+
+const { toastSuccess } = toastSuccessInstance;
+const { toastError } = toastErrorInstance;
+const { toastInfo } = toastInfoInstance;
+
+export { toastError, toastInfo, toastSuccess };
+
+export const isEmpty = (value): boolean => {
+  if (typeof value === 'object') {
+    return Object.keys(value).length === 0;
+  }
+  if (Array.isArray(value)) {
+    return value.length === 0;
+  }
+  return value.length === 0;
+};
+
+export type TKeyValue = {
+  [key: string]: unknown;
+};

@@ -1,0 +1,206 @@
+//end header
+.ag-theme-alpine .ag-cell {
+  @apply text-grey-700 font-medium tracking-wider;
+  font-size: 10px;
+  font-weight: 100;
+}
+
+// Quartz theme adjustments (grid instances using ag-theme-quartz)
+.ag-theme-quartz .ag-cell {
+  @apply text-grey-700 font-medium tracking-wider;
+  font-size: 10px;
+  font-weight: 100;
+}
+.ag-theme-alpine .ag-column-drop-horizontal {
+  height: 18px !important;
+  font-size: 10px;
+}
+.ag-column-drop-cell {
+  height: 15px;
+}
+.ag-theme-alpine .ag-paging-panel {
+  font-size: 11px;
+  height: 24px !important;
+  border: 1px solid rgb(227, 225, 225);
+  bottom: 0px;
+  left: 0px;
+  width: 100%;
+}
+
+.ag-root-wrapper {
+  border: 1px solid rgb(227, 225, 225);
+  border-radius: 0px;
+}
+//scroll bar
+.ag-theme-alpine {
+  // Header
+  --ag-header-background-color: #f3f4f6;
+  & .ag-header-cell {
+    @apply text-grey-900 font-bold;
+    font-size: 10px;
+    line-height: 15px;
+  }
+  & .ag-input-field-input {
+    min-height: 17px !important;
+  }
+  & .ag-header-row {
+    height: 27px !important;
+  }
+
+  .ag-body-viewport {
+    &::-webkit-scrollbar {
+      display: none;
+      width: 5px;
+      height: 7px;
+    }
+
+    &::-webkit-scrollbar-track {
+      @apply bg-grey-100 rounded-10;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-primary rounded-10;
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+      @apply bg-primary-darker;
+    }
+  }
+
+  .ag-center-cols-viewport {
+    &::-webkit-scrollbar {
+      height: 0px;
+    }
+  }
+
+  .ag-horizontal-left-spacer,
+  .ag-horizontal-right-spacer {
+    overflow-x: hidden;
+  }
+
+  .ag-body-horizontal-scroll:not(.ag-scrollbar-invisible)
+    .ag-horizontal-left-spacer:not(.ag-scroller-corner) {
+    border-right: none;
+  }
+
+  .ag-body-horizontal-scroll-viewport {
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 7px;
+    }
+
+    &::-webkit-scrollbar-track {
+      @apply bg-grey-100 rounded-10;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-primary rounded-10;
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+      @apply bg-primary-darker;
+    }
+  }
+}
+
+// Slightly increase base font size via CSS variable
+.ag-theme-alpine {
+  --ag-font-size: 11px;
+}
+.ag-theme-quartz {
+  --ag-font-size: 11px;
+}
+
+// Quartz theme header tweaks to match Alpine sizing
+.ag-theme-quartz {
+  --ag-header-background-color: #f3f4f6;
+  & .ag-header-cell {
+    @apply text-grey-900 font-bold;
+    font-size: 10px;
+    line-height: 15px;
+  }
+}
+
+//end scrollbar
+
+.grid-btn-action {
+  @apply rounded-lg h-[15px] w-[19px] #{!important};
+}
+
+.grid-height-auto {
+  height: calc(100vh - 153px);
+}
+
+.grid-header-extension {
+  @apply flex items-center justify-between bg-gray-100  pl-[18px] pr-10px h-[25px];
+  border: 1px solid #eaeef5;
+  font-size: 15px;
+}
+
+.ag-column-select,
+.ag-column-panel {
+  overflow: visible !important;
+}
+.ag-column-panel-column-select {
+  min-height: 150px !important;
+}
+
+.ag-cell-edit-wrapper,
+.ag-cell-inline-editing {
+  height: 26px !important;
+  & .ag-input-field-input {
+    min-height: 17px !important;
+    @apply rounded-none #{!important};
+  }
+}
+
+/* Custom CSS */
+@media (max-width: 640px) {
+  .ag-paging-row-summary-panel {
+    display: none !important;
+  }
+}
+
+.ag-theme-alpine .ag-side-buttons {
+  width: calc(var(--ag-grid-size) * 4);
+}
+
+.ag-pivot-mode-panel {
+  font-size: 11px;
+}
+
+.ag-ltr .ag-column-select-column {
+  font-size: 11px;
+}
+
+.ag-theme-alpine .ag-column-drop-vertical-title-bar,
+.ag-theme-alpine-dark .ag-column-drop-vertical-title-bar,
+.ag-theme-alpine-auto-dark .ag-column-drop-vertical-title-bar {
+  padding: calc(var(--ag-grid-size) * 2);
+  padding-bottom: 0px;
+  font-size: 11px;
+}
+
+.ag-ltr .ag-side-bar-right .ag-selected .ag-side-button-button {
+  border-left-color: var(--ag-selected-tab-underline-color);
+  font-size: 11px;
+}
+
+.ag-column-drop-empty .ag-column-drop-vertical-list {
+  overflow: hidden;
+  font-size: 11px;
+}
+
+.ag-header-group-cell-label.ag-sticky-label {
+  font-size: 10px;
+}
+
+.ag-floating-filter-button {
+  display: none;
+}
+
+.ag-ltr .ag-header-cell:not(.ag-right-aligned-header) .ag-header-label-icon,
+.ag-ltr .ag-header-cell:not(.ag-right-aligned-header) .ag-header-menu-icon {
+  display: none;
+}
+

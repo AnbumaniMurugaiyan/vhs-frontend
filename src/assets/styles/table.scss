@@ -1,0 +1,23 @@
+th,
+td {
+  font-size: 9px;
+  height: 20px;
+  padding: 0.25rem; // Equivalent to `p-1` in Tailwind (1rem = 16px, so 0.25rem = 4px)
+  line-height: 1.25; // Equivalent to `leading-tight` in Tailwind
+}
+
+.ant-btn {
+  font-size: 10px;
+  height: 25px;
+}
+
+// Collapse Section Styles
+.collapse-section {
+  position: absolute;
+  left: 0;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem; // equivalent to gap-2 in Tailwind
+}

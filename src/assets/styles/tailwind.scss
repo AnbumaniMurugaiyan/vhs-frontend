@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .auth-heading {
+    @apply mb-6 font-bold text-[32px] leading-[1.4] tracking-wide text-grey-900;
+  }
+
+  .prl-link {
+    @apply text-primary-darker font-semibold text-sm;
+  }
+
+  .prl-button {
+    @apply h-auto flex justify-center items-center gap-2 px-6 py-4 rounded bg-primary text-base tracking-widest text-white;
+
+    &[disabled] {
+      @apply bg-primary/30 cursor-not-allowed;
+
+      .ant-spin .ant-spin-dot-item {
+        @apply bg-white;
+      }
+    }
+  }
+
+  .prl-checkbox {
+    @apply inline-flex items-center gap-2 text-grey cursor-pointer text-sm;
+
+    .ant-checkbox .ant-checkbox-input {
+      @apply bg-primary;
+    }
+  }
+
+  .list {
+    @apply flex flex-col gap-3;
+
+    .list-item {
+      @apply flex items-center gap-1;
+    }
+  }
+
+  .input-message {
+    @apply flex items-center gap-1 text-xs font-bold;
+  }
+
+  .prl-select {
+    .ant-select {
+      @apply w-full;
+
+      .ant-select-selector {
+        @apply px-3 rounded-none h-7 border-grey-200;
+
+        .ant-select-selection-search-input,
+        .ant-select-selection-placeholder {
+          @apply text-grey-300;
+        }
+      }
+
+      &.error .ant-select-selector {
+        @apply border-danger;
+      }
+    }
+    .ant-select-disabled {
+      .ant-select-selector {
+        @apply bg-grey-50 text-grey-900 #{!important};
+      }
+      &.ant-select-multiple .ant-select-selection-item {
+        @apply text-grey-900 #{!important};
+      }
+    }
+  }
+
+  .prl-input,
+  .prl-textarea,
+  .prl-input-number {
+    input,
+    textarea {
+      @apply px-3 rounded-lg border-grey-200;
+
+      &::placeholder {
+        @apply text-grey-300 font-normal;
+      }
+
+      &:disabled {
+        @apply bg-grey-50 text-grey-900;
+      }
+    }
+    .ant-radio-wrapper-disabled {
+      @apply text-grey-900;
+    }
+    .ant-picker {
+      @apply rounded-lg;
+    }
+    .ant-picker.ant-picker-disabled {
+      @apply bg-grey-50 text-grey-900 #{!important};
+    }
+    .ant-picker .ant-picker-input > input[disabled] {
+      @apply bg-grey-50 text-grey-900 #{!important};
+    }
+    .error {
+      @apply border-danger;
+    }
+  }
+
+  .prl-input,
+  .prl-input-number,
+  .prl-select,
+  .prl-textarea {
+    .error-message {
+      @apply px-1  rounded-lg flex gap-1 items-center font-normal tracking-tight text-danger;
+    }
+  }
+
+  .confirmation-modal {
+    max-width: 470px;
+    width: 100%;
+
+    .ant-modal-content {
+      @apply p-[27px_35px_23px_35px] rounded-lg;
+
+      .ant-modal-body {
+        h3 {
+          @apply mb-2.5 font-medium text-black text-opacity-70 tracking-wider leading-[22px];
+        }
+
+        p {
+          @apply mb-5 font-normal text-grey-700 tracking-wider leading-[22px];
+        }
+      }
+
+      .ant-modal-footer {
+        button {
+          @apply h-8 px-7 rounded-md font-semibold;
+        }
+
+        .btn-cancel {
+          @apply mr-2.5 bg-white border border-grey-200 text-grey-700;
+        }
+
+        .btn-confirm {
+          @apply bg-primary text-white;
+        }
+      }
+    }
+  }
+
+  .form-card {
+    @apply px-5 py-2.5 bg-white;
+
+    h2,
+    h3 {
+      @apply mb-2 tracking-widest leading-normal font-bold;
+    }
+
+    h2 {
+      @apply text-lg;
+    }
+
+    h3 {
+      @apply text-base;
+    }
+  }
+
+  .prl-permission-table {
+    @apply w-full table-fixed;
+
+    tr {
+      @apply bg-white;
+
+      &:nth-child(2n) {
+        @apply bg-grey-50;
+      }
+
+      &.heading td {
+        @apply bg-gray-200 font-bold text-grey-900;
+      }
+
+      td {
+        @apply px-4 py-2 font-medium text-[13px] text-grey-700 whitespace-nowrap;
+
+        &:first-child {
+          @apply w-1/5;
+        }
+
+        &:not(:first-child) {
+          @apply text-center;
+        }
+
+        @for $i from 1 through 10 {
+          .level-#{$i} {
+            @apply pl-#{$i * 4};
+          }
+        }
+      }
+    }
+  }
+  .customize-scrollbar {
+    @apply max-h-[400px] overflow-auto scroll-smooth;
+
+    &::-webkit-scrollbar {
+      @apply w-[5px] h-[7px];
+    }
+
+    &::-webkit-scrollbar-track {
+      @apply bg-grey-100 border rounded-[10px];
+    }
+
+    &::-webkit-scrollbar-thumb {
+      @apply bg-primary border rounded-[10px];
+    }
+
+    &::-webkit-scrollbar-thumb:active {
+      @apply bg-primary-2;
+    }
+  }
+
+  .prl-breadcrumb {
+    color: rgba(52, 48, 62, 1);
+
+    & li:last-child:not(:only-child) {
+      color: rgba(59, 159, 243, 1);
+    }
+  }
+}
+.prl-checkbox {
+  @apply inline-flex items-center gap-2 text-grey cursor-pointer text-sm;
+
+  .ant-checkbox .ant-checkbox-input {
+    @apply bg-primary;
+  }
+}
+
+.input-message {
+  @apply flex items-center gap-1 text-xs font-bold;
+}
